@@ -1,0 +1,92 @@
+{
+  "Function": {
+    "prefix": "fn",
+    "body": [
+      "fn ${1:name}(${2:params}):",
+      "\t${0:# body}",
+      "end"
+    ],
+    "description": "Define a Zera function"
+  },
+  "Class": {
+    "prefix": "class",
+    "body": [
+      "class ${1:ClassName}:",
+      "\tfn init(${2:params}):",
+      "\t\t${0:# initialize}",
+      "\tend",
+      "end"
+    ],
+    "description": "Define a Zera class with constructor"
+  },
+  "If Statement": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition}:",
+      "\t${0:# body}",
+      "end"
+    ],
+    "description": "If block"
+  },
+  "If Else Statement": {
+    "prefix": "ife",
+    "body": [
+      "if ${1:condition}:",
+      "\t${2:# then}",
+      "else:",
+      "\t${0:# else}",
+      "end"
+    ],
+    "description": "If-else block"
+  },
+  "For In Loop": {
+    "prefix": "for",
+    "body": [
+      "for ${1:item} in ${2:iterable}:",
+      "\t${0:# body}",
+      "end"
+    ],
+    "description": "For-in loop"
+  },
+  "While Loop": {
+    "prefix": "while",
+    "body": [
+      "while ${1:condition}:",
+      "\t${0:# body}",
+      "end"
+    ],
+    "description": "While loop"
+  },
+  "Do While Loop": {
+    "prefix": "do",
+    "body": [
+      "do:",
+      "\t${1:# body}",
+      "while (${0:condition})"
+    ],
+    "description": "Do-while post-test loop"
+  },
+  "Match Statement": {
+    "prefix": "match",
+    "body": [
+      "match ${1:value}:",
+      "\tcase ${2:pattern}:",
+      "\t\t${3:# action}",
+      "\tdefault:",
+      "\t\t${0:# default}",
+      "end"
+    ],
+    "description": "Match statement"
+  },
+  "Try Catch": {
+    "prefix": "try",
+    "body": [
+      "try:",
+      "\t${1:# try}",
+      "catch ${2:e} of ${3:Error}:",
+      "\t${0:# handle}",
+      "end"
+    ],
+    "description": "Try-catch exception handler"
+  }
+}

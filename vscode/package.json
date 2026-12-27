@@ -1,0 +1,94 @@
+{
+  "name": "zera-language",
+  "displayName": "Zera Language",
+  "description": "Syntax highlighting, snippets, and code runner for the Zera programming language (VS Code & Antigravity).",
+  "version": "1.0.0",
+  "publisher": "hariziriyadh",
+  "author": {
+    "name": "Harizi Riyadh",
+    "email": "hariziriyadh@gmail.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zera-language/editors.git"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "zera",
+    "zera-lang",
+    "antigravity",
+    "syntax"
+  ],
+  "activationEvents": [
+    "onLanguage:zera"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "zera",
+        "aliases": [
+          "Zera",
+          "zera"
+        ],
+        "extensions": [
+          ".zera"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "zera",
+        "scopeName": "source.zera",
+        "path": "./syntaxes/zera.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "zera",
+        "path": "./snippets/zera.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zera.runFile",
+        "title": "Zera: Run Current File",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zera.runFile",
+          "when": "editorLangId == zera",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "zera.runFile",
+          "when": "editorLangId == zera",
+          "group": "zera@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Zera",
+      "properties": {
+        "zera.executablePath": {
+          "type": "string",
+          "default": "zera",
+          "description": "Path to the Zera CLI executable. Automatically checks workspace build/bin/zera when left as 'zera'."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "comments": {
+    "lineComment": "#",
+    "blockComment": [ "#*", "*#" ]
+  },
+  "brackets": [
+    [ "{", "}" ],
+    [ "[", "]" ],
+    [ "(", ")" ]
+  ],
+  "autoClosingPairs": [
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "\"", "close": "\"", "notIn": [ "string", "comment" ] },
+    { "open": "'", "close": "'", "notIn": [ "string", "comment" ] },
+    { "open": "`", "close": "`", "notIn": [ "string", "comment" ] },
+    { "open": "#*", "close": "*#", "notIn": [ "string" ] }
+  ],
+  "surroundingPairs": [
+    [ "{", "}" ],
+    [ "[", "]" ],
+    [ "(", ")" ],
+    [ "\"", "\"" ],
+    [ "'", "'" ],
+    [ "`", "`" ]
+  ],
+  "folding": {
+    "markers": {
+      "start": "^\\s*(?:fn|class|if|elif|else|for|while|do|match|case|default|try|catch|finally)\\b.*:\\s*(?:#.*)?$",
+      "end": "^\\s*(?:end|while\\b(?!.*:))\\b"
+    }
+  },
+  "indentationRules": {
+    "increaseIndentPattern": "^(?:(?!#).)*:\\s*(?:#.*)?$",
+    "decreaseIndentPattern": "^\\s*(?:end|elif\\b|else\\s*:|catch\\b|finally\\s*:|case\\b|default\\s*:|while\\b(?!.*:))"
+  }
+}
