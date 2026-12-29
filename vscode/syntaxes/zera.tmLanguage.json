@@ -171,7 +171,7 @@
         },
         {
           "name": "support.other.module.zera",
-          "match": "(?<=\\b(?:import|from)\\s+)\\b(sys|os|io|math|datetime|json|fs|path|dir|assert|random)\\b"
+          "match": "(?<=\\b(?:import|from)\\s+)\\b(lang|os|io|math|datetime|json|fs|path|dir|assert|random)\\b"
         }
       ]
     },
