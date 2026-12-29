@@ -1,6 +1,7 @@
 const vscode = require("vscode");
 const fs = require("fs");
 const path = require("path");
+const { createDiagnosticsController } = require("./diagnostics");
 
 let terminal = null;
 
@@ -37,9 +38,28 @@ function resolveZeraExecutable(doc) {
 }
 
 function activate(context) {
+  const diagnostics = createDiagnosticsController(resolveZeraExecutable);
+  diagnostics.checkAllOpen();
+
   context.subscriptions.push(
+    diagnostics,
     vscode.window.onDidCloseTerminal((closed) => {
       if (closed === terminal) terminal = null;
+    }),
+    vscode.workspace.onDidOpenTextDocument((doc) => diagnostics.runCheck(doc, false)),
+    vscode.workspace.onDidSaveTextDocument((doc) => diagnostics.runCheck(doc, false)),
+    vscode.workspace.onDidChangeTextDocument((ev) => diagnostics.scheduleCheck(ev.document)),
+    vscode.workspace.onDidCloseTextDocument((doc) => diagnostics.clearDocument(doc)),
+    vscode.workspace.onDidChangeConfiguration((ev) => {
+      if (ev.affectsConfiguration("zera")) diagnostics.checkAllOpen();
+    }),
+    vscode.commands.registerCommand("zera.checkFile", () => {
+      const editor = vscode.window.activeTextEditor;
+      if (!editor || editor.document.languageId !== "zera") {
+        vscode.window.showInformationMessage("Open a .zera file to check it.");
+        return;
+      }
+      diagnostics.runCheck(editor.document, true);
     }),
     vscode.commands.registerCommand("zera.runFile", async () => {
       const editor = vscode.window.activeTextEditor;

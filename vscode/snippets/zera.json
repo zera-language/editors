@@ -78,12 +78,28 @@
     ],
     "description": "Match statement"
   },
+  "Async Function": {
+    "prefix": "afn",
+    "body": [
+      "async fn ${1:name}(${2:params}):",
+      "\t${0:# body}",
+      "end"
+    ],
+    "description": "Define an async Zera function"
+  },
+  "Arrow Lambda": {
+    "prefix": "lam",
+    "body": [
+      "fn(${1:x}) => ${0:x}"
+    ],
+    "description": "Arrow lambda expression"
+  },
   "Try Catch": {
     "prefix": "try",
     "body": [
       "try:",
       "\t${1:# try}",
-      "catch ${2:e} of ${3:Error}:",
+      "catch ${2:e} of ${3:Exception}:",
       "\t${0:# handle}",
       "end"
     ],

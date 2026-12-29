@@ -1,8 +1,8 @@
 {
   "name": "zera-language",
   "displayName": "Zera Language",
-  "description": "Syntax highlighting, snippets, and code runner for the Zera programming language (VS Code & Antigravity).",
-  "version": "1.0.0",
+  "description": "Syntax highlighting, live diagnostics, snippets, and code runner for the Zera programming language (VS Code & Antigravity).",
+  "version": "1.1.0",
   "publisher": "hariziriyadh",
   "author": {
     "name": "Harizi Riyadh",
@@ -18,13 +18,15 @@
   },
   "categories": [
     "Programming Languages",
+    "Linters",
     "Snippets"
   ],
   "keywords": [
     "zera",
     "zera-lang",
     "antigravity",
-    "syntax"
+    "syntax",
+    "diagnostics"
   ],
   "activationEvents": [
     "onLanguage:zera"
@@ -62,6 +64,11 @@
         "command": "zera.runFile",
         "title": "Zera: Run Current File",
         "icon": "$(play)"
+      },
+      {
+        "command": "zera.checkFile",
+        "title": "Zera: Check Current File",
+        "icon": "$(check)"
       }
     ],
     "menus": {
@@ -77,6 +84,11 @@
           "command": "zera.runFile",
           "when": "editorLangId == zera",
           "group": "zera@1"
+        },
+        {
+          "command": "zera.checkFile",
+          "when": "editorLangId == zera",
+          "group": "zera@2"
         }
       ]
     },
@@ -87,6 +99,17 @@
           "type": "string",
           "default": "zera",
           "description": "Path to the Zera CLI executable. Automatically checks workspace build/bin/zera when left as 'zera'."
+        },
+        "zera.diagnostics.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable live parser syntax diagnostics using 'zera --check --json'."
+        },
+        "zera.diagnostics.delayMs": {
+          "type": "number",
+          "default": 250,
+          "minimum": 50,
+          "description": "Debounce delay in milliseconds before running live diagnostics while typing."
         }
       }
     }

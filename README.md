@@ -4,7 +4,7 @@ Official editor integrations and syntax packages for the **Zera Programming Lang
 
 ## Included Extensions
 
-- [`vscode/`](vscode/) — Visual Studio Code and Antigravity IDE extension (TextMate grammar, block folding, snippets, and `Zera: Run Current File`).
+- [`vscode/`](vscode/) — Visual Studio Code and Antigravity IDE extension (TextMate grammar, live diagnostics via `zera --check --json`, block folding, snippets, `Zera: Check Current File`, and `Zera: Run Current File`).
 
 ## Related Repositories
 

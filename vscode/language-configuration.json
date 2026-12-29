@@ -27,7 +27,7 @@
   ],
   "folding": {
     "markers": {
-      "start": "^\\s*(?:fn|class|if|elif|else|for|while|do|match|case|default|try|catch|finally)\\b.*:\\s*(?:#.*)?$",
+      "start": "^\\s*(?:(?:public|protected|private)\\s+)?(?:async\\s+)?(?:fn|class|if|elif|else|for|while|do|match|case|default|try|catch|finally)\\b.*:\\s*(?:#.*)?$",
       "end": "^\\s*(?:end|while\\b(?!.*:))\\b"
     }
   },
